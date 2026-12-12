@@ -351,8 +351,9 @@ body {
     justify-content: space-between;
     align-items: center;
     background: #064E3B;
-    position: relative;
-    z-index: 10;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     box-shadow: 0 3px 12px rgba(0,0,0,0.15);
 }
 
@@ -701,8 +702,10 @@ body {
     justify-content: space-between;
     align-items: center;
     background: var(--primary);
-    position: relative;
-    z-index: 10;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
 }
 
 .logo-container,
@@ -975,26 +978,30 @@ body {
 ========================= */
 
 .why-section {
-    padding: 20px 8%;
+    position: relative;
+    padding: 55px 8%;
     background: var(--light);
 }
 
 .why-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-    max-width: 1200px;
+    gap: 24px;
+    max-width: 1180px;
     margin: auto;
 }
 
 .why-card {
+    position: relative;
     background: white;
-    padding: 35px 25px;
-    border-radius: 12px;
+    min-height: 320px;
+    padding: 38px 24px 32px;
+    border-radius: 14px 14px 12px 12px;
     text-align: center;
-    border-bottom: 4px solid var(--gold);
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border-bottom: 6px solid var(--gold);
+    box-shadow: 0 8px 22px rgba(16, 40, 32, 0.10);
     transition: 0.3s;
+    overflow: hidden;
 }
 
 .why-card:hover {
@@ -1003,28 +1010,71 @@ body {
 }
 
 .why-icon {
-    width: 55px;
-    height: 55px;
-    margin: 0 auto 20px;
-    border-radius: 50%;
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    width: 72px;
+    height: 62px;
     background: var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 20px;
     font-weight: 800;
+    clip-path: polygon(0 0, 100% 0, 100% 58%, 0 100%);
+}
+
+.why-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 72px;
+    height: 8px;
+    background: var(--gold);
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+
+.why-icon span {
+    transform: translate(-5px, -8px);
+}
+
+.why-line-icon {
+    width: 82px;
+    height: 82px;
+    margin: 44px auto 20px;
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .why-card h3 {
     color: var(--primary);
-    font-size: 16px;
-    margin-bottom: 12px;
+    font-size: 22px;
+    line-height: 1.25;
+    margin-bottom: 14px;
 }
 
 .why-card p {
+    max-width: 230px;
+    margin: 0 auto;
     color: #68766E;
-    font-size: 12px;
-    line-height: 1.8;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.why-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 72%;
+    height: 6px;
+    background: var(--primary);
+    clip-path: polygon(0 0, 88% 0, 100% 100%, 0 100%);
 }
 
 
@@ -1033,7 +1083,9 @@ body {
 ========================= */
 
 .our-section {
-    padding: 20px 8%;
+    position: relative;
+    padding: 55px 8%;
+    overflow: hidden;
     background: var(--light);
     margin-bottom: 50px;
 }
@@ -1041,18 +1093,20 @@ body {
 .our-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    max-width: 1200px;
+    gap: 26px;
+    max-width: 1180px;
     margin: auto;
 }
 
 .our-card {
+    position: relative;
     background: white;
-    padding: 35px 25px;
-    border-radius: 12px;
+    min-height: 520px;
+    padding: 160px 28px 55px;
+    border-radius: 22px;
     text-align: center;
-    border-bottom: 4px solid var(--gold);
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border-bottom: 7px solid #0A7A55;
+    box-shadow: 0 7px 18px rgba(16, 40, 32, 0.16);
     transition: 0.3s;
 }
 
@@ -1062,71 +1116,341 @@ body {
 }
 
 .our-card h3 {
-    color: var(--primary);
-    font-size: 30px;
-    margin-bottom: 20px;
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 145px;
+    padding-top: 82px;
+    background: var(--primary);
+    color: white;
+    font-size: clamp(20px, 2vw, 28px);
+    margin: 0;
 }
 
 .our-card p {
     color: black;
-    font-size: 15px;
-    line-height: 1.9;
+    font-size: 14px;
+    line-height: 1.65;
     text-align: justify;
+    font-weight: 600;
 }
-y
+
+.our-card-icon {
+    position: absolute;
+    z-index: 4;
+    top: -32px;
+    left: 50%;
+    width: 86px;
+    height: 86px;
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    border: 5px solid white;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 4px var(--gold);
+}
+
+.our-card-icon svg {
+    width: 48px;
+    height: 48px;
+    fill: none;
+    stroke: white;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.our-card-wave {
+    position: absolute;
+    z-index: 1;
+    top: 108px;
+    left: -5%;
+    width: 110%;
+    height: 48px;
+    border-radius: 50%;
+    background: white;
+    transform: rotate(-2deg);
+}
+
+.our-card-wave::before {
+    content: "";
+    position: absolute;
+    left: -5%;
+    bottom: 18px;
+    width: 110%;
+    height: 28px;
+    border-radius: 50%;
+    border-bottom: 8px solid var(--gold);
+}
+
+.our-card-footer {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    width: 74px;
+    height: 4px;
+    transform: translateX(-50%);
+    background: var(--gold);
+}
+
+.our-heading {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto 55px;
+}
+
+.our-heading-emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 4px;
+}
+
+.our-heading-emblem span {
+    width: 110px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--secondary));
+}
+
+.our-heading-emblem span:last-child {
+    background: linear-gradient(90deg, var(--secondary), transparent);
+}
+
+.our-heading-emblem svg {
+    width: 52px;
+    height: 52px;
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.our-heading h2 {
+    margin: 0 0 8px;
+    font-size: clamp(30px, 4vw, 48px);
+    letter-spacing: 1px;
+}
+
+.our-heading p {
+    max-width: 760px;
+    color: #303B36;
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.our-values-card ul {
+    list-style: none;
+    margin: 28px 10px 0;
+    display: grid;
+    gap: 18px;
+}
+
+.our-values-card li {
+    display: grid;
+    grid-template-columns: 48px 4px 1fr;
+    align-items: center;
+    gap: 14px;
+    min-height: 52px;
+    font-size: 17px;
+    font-weight: 800;
+    text-align: left;
+}
+
+.our-values-card li::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1;
+    width: 4px;
+    height: 38px;
+    background: var(--gold);
+}
+
+.our-values-card li svg {
+    grid-column: 1;
+    grid-row: 1;
+    width: 42px;
+    height: 42px;
+    fill: none;
+    stroke: var(--secondary);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.our-values-card li span {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+
 /* =========================
    ACADEMIC PROGRAMS
 ========================= */
 
 .academics-section {
-    padding: 90px 8%;
+    position: relative;
+    overflow: hidden;
+    padding: 55px 6% 65px;
     background: white;
 }
 
+.academics-section::after {
+    content: "";
+    position: absolute;
+    left: -5%;
+    bottom: -55px;
+    width: 110%;
+    height: 150px;
+    background:
+        radial-gradient(95% 80% at 15% 100%, rgba(8, 118, 83, 0.42) 0 18%, transparent 18.5%),
+        radial-gradient(75% 65% at 55% 100%, rgba(8, 118, 83, 0.20) 0 20%, transparent 20.5%),
+        radial-gradient(70% 70% at 90% 100%, rgba(8, 118, 83, 0.48) 0 18%, transparent 18.5%);
+    pointer-events: none;
+}
+
+.academics-section .section-heading {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 30px;
+}
+
+.academics-section .section-heading h2 {
+    font-size: clamp(30px, 3.5vw, 46px);
+}
+
+.academics-section .section-heading > span {
+    font-size: 13px;
+    letter-spacing: 6px;
+}
+
+.academics-section .section-heading .section-line {
+    width: 130px;
+    height: 6px;
+    border-radius: 99px;
+    margin: 18px auto 20px;
+}
+
+.academics-section .section-heading p {
+    color: var(--secondary);
+    font-size: clamp(17px, 1.7vw, 22px);
+}
+
 .academic-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
     max-width: 1200px;
     margin: auto;
 }
 
 .academic-card {
-    padding: 30px 25px;
-    background: var(--light);
-    border-radius: 12px;
-    border: 1px solid #E2EAE4;
+    position: relative;
+    width: calc(25% - 13.5px);
+    min-height: 180px;
+    margin: 0;
+    padding: 68px 18px 22px;
+    background: white;
+    border: 2px solid #A7B09F;
+    border-radius: 16px 16px 22px 22px;
+    border-right: 8px solid #087653;
+    border-bottom: 8px solid var(--gold);
+    text-align: center;
+    box-shadow: 0 10px 18px rgba(16, 40, 32, 0.08);
     transition: 0.3s;
 }
 
+.academic-card:nth-child(1) {
+    min-height: 120px;
+    padding: 52px 14px 18px;
+}
+
+.academic-card:nth-child(1) .academic-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 8px;
+}
+
+.academic-card:nth-child(1) h3 {
+    margin-bottom: 6px;
+}
+
+.academic-card:nth-child(2) {
+    min-height: 225px;
+}
+
+.academic-card:nth-child(3) {
+    min-height: 270px;
+}
+
+.academic-card:nth-child(4) {
+    min-height: 315px;
+}
+
 .academic-card:hover {
-    background: var(--primary);
-    transform: translateY(-6px);
+    transform: translateY(-10px);
+    z-index: 5;
 }
 
 .academic-number {
-    font-size: 35px;
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 92px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 18px;
+    background: var(--secondary);
+    color: white;
+    border-radius: 14px 34px 34px 0;
+    font-size: 34px;
+    line-height: 1;
     font-weight: 800;
-    color: var(--gold);
-    margin-bottom: 20px;
+    border-bottom: 7px solid var(--gold);
+}
+
+.academic-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 12px;
+    display: block;
+    fill: none;
+    stroke: var(--secondary);
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.academic-icon text {
+    fill: var(--secondary);
+    stroke: none;
+    font-size: 13px;
+    font-weight: 800;
 }
 
 .academic-card h3 {
     color: var(--primary);
-    font-size: 17px;
-    margin-bottom: 12px;
+    font-size: clamp(18px, 1.7vw, 23px);
+    margin-bottom: 10px;
 }
 
 .academic-card p {
-    color: #68766E;
-    font-size: 12px;
-    line-height: 1.8;
+    color: #222222;
+    font-size: clamp(12px, 0.95vw, 14px);
+    line-height: 1.45;
+    max-width: 260px;
+    margin: 0 auto;
 }
 
-.academic-card:hover h3,
-.academic-card:hover p {
-    color: white;
-}
 
 
 /* =========================
@@ -1343,8 +1667,34 @@ y
     }
 
     .why-container,
-    .academic-container {
+    .academic-container,
+    .our-container {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .our-values-card {
+        grid-column: 1 / -1;
+        width: calc(50% - 13px);
+        justify-self: center;
+    }
+
+    .academic-container {
+        display: grid;
+        gap: 18px;
+    }
+
+    .academic-card,
+    .academic-card:nth-child(1),
+    .academic-card:nth-child(2),
+    .academic-card:nth-child(3),
+    .academic-card:nth-child(4) {
+        width: 100%;
+        min-height: 210px;
+        margin: 0;
+    }
+
+    .academic-card:nth-child(1) {
+        min-height: 160px;
     }
 
     .about-container {
@@ -1420,8 +1770,43 @@ y
 
     .why-container,
     .academic-container,
-    .news-container {
+    .news-container,
+    .our-container {
         grid-template-columns: 1fr;
+    }
+
+    .why-card {
+        width: 100%;
+        max-width: 420px;
+        justify-self: center;
+    }
+
+    .our-section {
+        padding: 45px 5%;
+    }
+
+    .our-heading {
+        margin-bottom: 42px;
+    }
+
+    .our-heading-emblem span {
+        width: 55px;
+    }
+
+    .our-heading p {
+        font-size: 14px;
+        padding: 0 8px;
+    }
+
+    .our-card,
+    .our-values-card {
+        width: 100%;
+        max-width: 420px;
+        justify-self: center;
+    }
+
+    .our-card {
+        min-height: 430px;
     }
 
     .footer-container {
