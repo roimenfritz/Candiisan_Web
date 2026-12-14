@@ -1353,6 +1353,7 @@ body {
 
 .academic-card {
     position: relative;
+    display: block;
     width: calc(25% - 13.5px);
     min-height: 180px;
     margin: 0;
@@ -1363,6 +1364,7 @@ body {
     border-right: 8px solid #087653;
     border-bottom: 8px solid var(--gold);
     text-align: center;
+    text-decoration: none;
     box-shadow: 0 10px 18px rgba(16, 40, 32, 0.08);
     transition: 0.3s;
 }
@@ -1397,6 +1399,11 @@ body {
 .academic-card:hover {
     transform: translateY(-10px);
     z-index: 5;
+}
+
+.academic-card:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
 }
 
 .academic-number {
@@ -1639,6 +1646,17 @@ body {
     margin-bottom: 12px;
 }
 
+.footer-contact a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.footer-contact a:hover,
+.footer-contact a:focus-visible {
+    color: white;
+    text-decoration: underline;
+}
+
 .footer-bottom {
     border-top: 1px solid rgba(255,255,255,0.15);
     margin-top: 50px;
@@ -1821,6 +1839,225 @@ body {
     .hero-bottom {
         font-size: 8px;
         letter-spacing: 2px;
+    }
+}
+
+.grade-levels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 50px 4%;
+    background: #f7f9f7;
+}
+
+.grade-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 2px solid #b8b8a8;
+    border-right: 6px solid #087c5b;
+    border-bottom: 8px solid #d8b532;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.grade-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.grade-photo {
+    position: relative;
+    flex: 0 0 220px;
+    height: 220px;
+    overflow: hidden;
+    background: #dce7df;
+}
+
+.grade-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.grade-photo::before,
+.grade-photo::after {
+    position: absolute;
+    right: -1px;
+    bottom: 0;
+    left: -1px;
+    height: 48%;
+    content: "";
+    clip-path: polygon(0 78%, 18% 82%, 36% 76%, 53% 63%, 70% 47%, 86% 34%, 100% 28%, 100% 100%, 0 100%);
+}
+
+.grade-photo::before {
+    background: #d8b532;
+}
+
+.grade-photo::after {
+    height: 46%;
+    background: #087c5b;
+    clip-path: polygon(0 81%, 18% 85%, 36% 79%, 53% 66%, 70% 50%, 86% 37%, 100% 31%, 100% 100%, 0 100%);
+}
+
+.grade-number {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    display: grid;
+    width: 118px;
+    height: 68px;
+    place-items: center;
+    padding-right: 14px;
+    background: #087c5b;
+    color: #fff;
+    font-size: 34px;
+    font-weight: 800;
+    border-radius: 0 0 40px 0;
+    border-bottom: 6px solid #d8b532;
+}
+
+.grade-photo-icon {
+    position: absolute;
+    z-index: 2;
+    right: 24px;
+    bottom: 18px;
+    color: #fff;
+    font-size: 42px;
+}
+
+.grade-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    margin-top: -14px;
+    padding: 12px 18px 18px;
+    border-radius: 22px 22px 0 0;
+    background: #fff;
+    text-align: center;
+}
+
+.grade-content h3 {
+    margin: 0 0 8px;
+    color: #064e3b;
+    font-size: clamp(18px, 1.45vw, 25px);
+    line-height: 1.2;
+}
+
+.grade-tagline {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 6px 8px;
+    border-radius: 20px 4px 20px 4px;
+    background: #d0a400;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.grade-content p {
+    margin: 0 0 10px;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.grade-features {
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.grade-features li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 38px;
+    padding: 4px 0;
+    border-bottom: 1px solid #e1e4e1;
+    color: #333;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.grade-features li:last-child {
+    border-bottom: 0;
+}
+
+.feature-icon {
+    display: grid;
+    flex: 0 0 38px;
+    height: 32px;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f3f8d7, #d5f1e4);
+    color: #087c5b;
+    font-size: 16px;
+}
+
+.grade-explore {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 82%;
+    min-height: 40px;
+    margin-top: auto;
+    padding: 8px 14px;
+    border-radius: 24px;
+    background: #087c5b;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.grade-explore:hover,
+.grade-explore:focus-visible {
+    transform: translateY(-2px);
+    background: #064e3b;
+}
+
+@media (max-width: 1100px) {
+    .grade-levels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .grade-levels {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 36px 6%;
+    }
+
+    .grade-card {
+        width: 100%;
+        max-width: 420px;
+        justify-self: center;
+    }
+
+    .grade-photo {
+        flex-basis: 210px;
+        height: 210px;
     }
 }
 
